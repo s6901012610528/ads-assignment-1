@@ -74,13 +74,12 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
     }
-
 
 # ==============================================================================
 # Part 2B: Formal Asymptotic Witness Proofs — Personalized to Your Student ID (1 Point)
@@ -89,6 +88,11 @@ def snippet_complexities() -> dict[str, str]:
 # There are infinitely many valid witnesses; the autograder checks the formal
 # inequalities mathematically for all integers n >= n0.
 
+def _my_params() -> dict[str, int]:
+    """Load the coefficients for the student_id in student.json."""
+    student_file = Path(__file__).resolve().parent / "student.json"
+    data = json.loads(student_file.read_text(encoding="utf-8"))
+    return get_student_params(data["student_id"])
 
 def big_o_witness() -> tuple[float, int]:
     """Return (c, n0) proving t_O(n) = a1*n^2 + b1*n + d1 is in O(n^2).
@@ -98,7 +102,8 @@ def big_o_witness() -> tuple[float, int]:
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    p = _my_params()
+    return (p["a1"] + p["b1"] + p["d1"], 1)
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -109,7 +114,8 @@ def big_omega_witness() -> tuple[float, int]:
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    p = _my_params()
+    return (p["a2"] - 1, p["b2"])
 
 
 def big_theta_witness() -> tuple[float, float, int]:
@@ -120,8 +126,8 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
-
+    p = _my_params()
+    return (p["a3"] + p["d3"], p["a3"] / 2, p["b3"])
 
 def _print_personalized_equations() -> None:
     student_file = Path(__file__).resolve().parent / "student.json"
